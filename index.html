@@ -364,13 +364,9 @@ progress.replay-progress::-moz-progress-bar{background:var(--accent);border-radi
 
 /* Polished graphite enamel with a narrow studio light reflection. */
 :root {
-  --rod-light:#89939e; --rod-specular:#e5ebef;
-  --rod-mid:#424b55; --rod-dark:#222831; --rod-bounce:#63707b;
   --polygon-rod-shadow:#17233320; --polygon-sphere-shadow:#1723332a;
 }
 :root[data-theme=dark] {
-  --rod-light:#a4afbb; --rod-specular:#f1f5f7;
-  --rod-mid:#627083; --rod-dark:#303b49; --rod-bounce:#6e8193;
   --polygon-rod-shadow:#02081138; --polygon-sphere-shadow:#02081148;
 }
 .polygon-3d .polygon-rod-shadow{stroke:var(--polygon-rod-shadow)}
@@ -991,19 +987,26 @@ function axisLine(n,axis,cx,cy,r,attrs=''){
   const {x1,y1,x2,y2}=axisCoordinates(n,axis,cx,cy,r);
   return '<line '+attrs+' x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';
 }
+// Preserve each sphere's palette hue while tinting the enamel cylinder across its curved surface.
+function rodTint(base,toward,amount){
+  const source=base.slice(1).match(/../g).map(c=>parseInt(c,16));
+  return '#'+source.map(c=>Math.round(c+(toward-c)*amount).toString(16).padStart(2,'0')).join('');
+}
 function board(state,world,tag,selectedAxis=null){
   const n=state.length;let body='';
   if(world==='symmetry'){
     const cx=120,cy=108,r=72,pts=Array.from({length:n},(_,i)=>[cx+r*Math.sin(i*2*Math.PI/n),cy-r*Math.cos(i*2*Math.PI/n)]);
     const id='symmetria-'+String(tag).replace(/[^a-z0-9_-]/gi,'-')+'-'+(++polygonSvgSerial);
-    // Enamel-coated cylinders: a narrow softbox glint, rich curved shadow and bounce.
+    // One sphere color per edge, clockwise from the top vertex, fixed across both boards and replay.
+    // The cylinders retain the glossy softbox glint, curved shadow and secondary reflection.
     const rods=pts.map(([x,y],i)=>{
       const [ex,ey]=pts[(i+1)%n],dx=ex-x,dy=ey-y,len=Math.hypot(dx,dy),mx=(x+ex)/2,my=(y+ey)/2;
       let nx=-dy/len,ny=dx/len;if(nx*(-.6)+ny*(-.8)<0){nx=-nx;ny=-ny}
-      const gid=id+'-rod-'+i,w=3.2;
+      const gid=id+'-rod-'+i,w=5.4,base=palette[i];
+      const stops=[[0,rodTint(base,0,.15)],[12,rodTint(base,255,.24)],[23,rodTint(base,255,.78)],[32,rodTint(base,255,.30)],[47,base],[78,rodTint(base,0,.40)],[91,rodTint(base,0,.20)],[100,rodTint(base,0,.39)]];
       return {
-        gradient:`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${mx+nx*w}" y1="${my+ny*w}" x2="${mx-nx*w}" y2="${my-ny*w}"><stop offset="0%" style="stop-color:var(--rod-mid,#424b55)"/><stop offset="12%" style="stop-color:var(--rod-light,#89939e)"/><stop offset="23%" style="stop-color:var(--rod-specular,#e5ebef)"/><stop offset="32%" style="stop-color:var(--rod-light,#89939e)"/><stop offset="47%" style="stop-color:var(--rod-mid,#424b55)"/><stop offset="78%" style="stop-color:var(--rod-dark,#222831)"/><stop offset="91%" style="stop-color:var(--rod-bounce,#63707b)"/><stop offset="100%" style="stop-color:var(--rod-dark,#222831)"/></linearGradient>`,
-        drawing:`<line class="polygon-rod-shadow" x1="${x+.5}" y1="${y+1}" x2="${ex+.5}" y2="${ey+1}" stroke-width="6.7" stroke-linecap="round"/><line class="polygon-rod" x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="url(#${gid})" stroke-width="6.4" stroke-linecap="round"/>`
+        gradient:`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${mx+nx*w}" y1="${my+ny*w}" x2="${mx-nx*w}" y2="${my-ny*w}">${stops.map(([offset,color])=>`<stop offset="${offset}%" stop-color="${color}"/>`).join('')}</linearGradient>`,
+        drawing:`<line class="polygon-rod-shadow" x1="${x+.5}" y1="${y+1}" x2="${ex+.5}" y2="${ey+1}" stroke-width="11.4" stroke-linecap="round"/><line class="polygon-rod" data-edge-color="${base}" x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="url(#${gid})" stroke-width="10.8" stroke-linecap="round"/>`
       };
     });
     // Pre-rendered glossy enamel with normal-based shading and studio reflections.
