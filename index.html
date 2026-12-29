@@ -390,6 +390,247 @@ progress.replay-progress::-moz-progress-bar{background:var(--accent);border-radi
 .record-note{font-size:.76rem;line-height:1.5;color:var(--muted);margin:10px auto 0;text-align:center;max-width:460px}
 @media(max-width:700px){.axis-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.axis-panel{margin-top:16px}.axis-operation{min-height:102px;padding:6px 4px}.axis-drawing{width:58px;height:42px}.axis-operation small{font-size:.65rem}}
 @media(max-width:340px){.axis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Homepage */
+.shell:has(>.home) {
+  max-width:1000px;
+  padding-top:30px;
+}
+.home {
+  display:grid;
+  gap:22px;
+}
+.home-hero {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:20px;
+  min-height:146px;
+  padding:22px clamp(18px,4vw,34px);
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:linear-gradient(113deg,var(--surface) 20%,var(--accent-soft));
+}
+.home-hero h1 {
+  font-size:clamp(2.1rem,4.5vw,3.4rem);
+  line-height:1.04;
+}
+.home-hero p {
+  margin-top:9px;
+  font-size:.97rem;
+  line-height:1.4;
+}
+.home-records {
+  min-height:64px;
+  display:grid;
+  grid-template-columns:auto auto;
+  grid-template-areas:"count arrow" "label arrow";
+  column-gap:13px;
+  align-items:center;
+  padding:9px 11px 9px 15px;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  text-align:left;
+}
+.home-records-count {
+  grid-area:count;
+  line-height:1.1;
+  white-space:nowrap;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+.home-records-count strong {
+  font-size:1.6rem;
+  letter-spacing:-.04em;
+  color:var(--ink);
+}
+.home-records-label {
+  grid-area:label;
+  font-size:.73rem;
+  color:var(--muted);
+}
+.home-records .home-arrow {grid-area:arrow}
+.home h2 {
+  margin-bottom:9px;
+  font-size:1.06rem;
+}
+.home-worlds,.home-modes {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.home .home-world {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"art art" "info arrow";
+  align-items:center;
+  border-radius:19px;
+}
+.home-world-symmetry {
+  --home-tint:var(--accent-soft);
+  --home-tone:var(--accent);
+}
+.home-world-permutation {
+  --home-tint:var(--target-fill);
+  --home-tone:var(--target-ink);
+}
+.home-world-art {
+  grid-area:art;
+  display:grid;
+  place-items:center;
+  align-self:stretch;
+  height:154px;
+  color:var(--home-tone);
+  background:
+    radial-gradient(ellipse at center,color-mix(in srgb,var(--surface),transparent 20%),transparent 71%),
+    radial-gradient(circle,color-mix(in srgb,var(--home-tone),transparent 77%) 1px,transparent 1px) center / 16px 16px,
+    var(--home-tint);
+  overflow:hidden;
+}
+.home-world-art .polygon {
+  width:168px;
+  max-width:100%;
+  max-height:100%;
+}
+.home-world-art .polygon-position-labels {display:none}
+.home-permutation-art {width:235px}
+.home-world-info {
+  grid-area:info;
+  min-width:0;
+  display:grid;
+  gap:5px;
+  padding:14px 10px 16px 17px;
+}
+.home-world-info>strong {
+  font-size:1.43rem;
+  letter-spacing:-.033em;
+  line-height:1.12;
+}
+.home-world-description {
+  min-height:2.7em;
+  font-size:.86rem;
+  line-height:1.35;
+  color:var(--muted);
+}
+.home-world-progress {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  margin-top:3px;
+}
+.home-progress-track {
+  display:block;
+  height:5px;
+  border-radius:6px;
+  background:var(--elevated);
+  overflow:hidden;
+}
+.home-progress-track i {
+  display:block;
+  height:100%;
+  border-radius:6px;
+  background:var(--home-tone);
+}
+.home-level-count {
+  font-size:.74rem;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+.home-arrow,.home-mode-icon {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  color:var(--home-tone,var(--accent));
+}
+.home-arrow {
+  background:var(--home-tint,var(--accent-soft));
+  border-radius:50%;
+}
+.home-arrow svg {width:20px}
+.home-world .home-arrow {
+  grid-area:arrow;
+  margin-right:17px;
+}
+.home-mode {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px;
+  min-height:66px;
+  padding:10px 12px;
+  text-align:left;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--surface);
+}
+.home-mode-icon {
+  background:var(--accent-soft);
+  border-radius:9px;
+}
+.home-mode-icon svg {width:20px}
+.home-mode[data-nav=free] .home-mode-icon {
+  color:var(--orange);
+  background:var(--orange-soft);
+}
+.home-mode strong,.home-mode small {display:block}
+.home-mode strong {font-size:.95rem}
+.home-mode small {line-height:1.3}
+.home-mode .home-arrow {background:none}
+.home-records:hover,.home-mode:hover {border-color:var(--accent)}
+
+@media(max-width:600px){
+  .shell:has(>.home) {padding-top:17px}
+  .home {gap:16px}
+  .home-hero {
+    min-height:121px;
+    gap:8px;
+    padding:13px 11px 13px 14px;
+    border-radius:17px;
+  }
+  .home-hero h1 {font-size:clamp(1.72rem,5.8vw,2.2rem)}
+  .home-hero p {font-size:.83rem;margin-top:6px}
+  .home-records {padding:7px 8px;column-gap:2px}
+  .home-records-count strong {font-size:1.4rem}
+  .home-records-label {font-size:.68rem}
+  .home-records .home-arrow {width:22px;height:24px;background:none}
+  .home-records .home-arrow svg {width:17px}
+  .home-worlds,.home-modes {grid-template-columns:1fr;gap:9px}
+  .home .home-world {
+    grid-template-columns:31% minmax(0,1fr) auto;
+    grid-template-areas:"art info arrow";
+    min-height:105px;
+    border-radius:14px;
+  }
+  .home-world-art {height:auto}
+  .home-world-art .polygon {width:100%}
+  .home-world-info {padding:10px 5px 10px 9px}
+  .home-world-info>strong {font-size:1.15rem}
+  .home-world-description {min-height:0;font-size:.76rem}
+  .home-world .home-arrow {
+    width:27px;
+    height:27px;
+    margin-right:7px;
+  }
+  .home-world .home-arrow svg {width:16px}
+  .home-mode {
+    min-height:59px;
+    padding:7px 9px;
+    gap:9px;
+  }
+}
+@media(max-width:340px){
+  .shell:has(>.home) {padding-top:14px}
+  .home {gap:12px}
+  .home-hero {padding-block:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home button:hover,.home button:active {transform:none}
+}
 </style>
 <script type="module">// Symmetria — all positions and pieces are numbered from zero internally.
 // A permutation sends an old position to its new position. A board instead
@@ -958,14 +1199,82 @@ function metric(label,val){return '<div class="metric"><span>'+esc(label)+'</spa
 function button(label,action,cls='secondary',attrs=''){return '<button class="'+cls+'" data-action="'+action+'" '+attrs+'>'+label+'</button>'}
 function titleBlock(k,t,p=''){return '<div class="section-heading"><div><p class="eyebrow">'+esc(k)+'</p><h1>'+esc(t)+'</h1>'+(p?'<p>'+esc(p)+'</p>':'')+'</div></div>'}
 function navTo(r){stopReplay();busy=false;if(route==='game'&&r!=='game')game=null;route=r;render();view.focus({preventScroll:true});window.scrollTo(0,0)}
-function worldArt(w){
-  if(w==='symmetry')return '<svg viewBox="0 0 280 155" aria-hidden="true"><g fill="none" stroke="#B1F1EA" stroke-width="1.2"><circle cx="141" cy="78" r="57" stroke-dasharray="3 5"/><path d="M141 14v129M77 78h128"/><path d="M141 22 190 50v56l-49 28-49-28V50Z" stroke="#E1F7F4" stroke-width="2"/></g><g fill="#FFFFFF"><rect x="132" y="13" width="18" height="18" rx="5"/><rect x="181" y="41" width="18" height="18" rx="5"/><rect x="181" y="97" width="18" height="18" rx="5"/><rect x="132" y="125" width="18" height="18" rx="5"/><rect x="83" y="97" width="18" height="18" rx="5"/><rect x="83" y="41" width="18" height="18" rx="5"/></g><g fill="#172333" font-family="system-ui" font-weight="800" font-size="11" text-anchor="middle"><text x="141" y="26">1</text><text x="190" y="54">2</text><text x="190" y="110">3</text><text x="141" y="138">4</text><text x="92" y="110">5</text><text x="92" y="54">6</text></g><path d="M120 68a24 24 0 1 1 2 22m-9-24 8 2 1-9" stroke="#FFD34A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return '<svg viewBox="0 0 280 155" aria-hidden="true"><g stroke="#725005" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M48 47C48 4 172 4 172 47m-6-8 6 8 6-8"/><path d="M110 108c0 40 124 40 124 0m-6 8 6-8 6 8"/></g><g><rect x="24" y="54" width="48" height="48" rx="11" fill="#FFFFFF"/><rect x="86" y="54" width="48" height="48" rx="11" fill="#FFFFFF"/><rect x="148" y="54" width="48" height="48" rx="11" fill="#FFFFFF"/><rect x="210" y="54" width="48" height="48" rx="11" fill="#FFFFFF"/></g><g font-size="23" font-weight="800" text-anchor="middle" fill="#172333" font-family="system-ui"><text x="48" y="86">3</text><text x="110" y="86">1</text><text x="172" y="86">4</text><text x="234" y="86">2</text></g></svg>'
+function homeIcon(name){
+  const paths={
+    arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 4v4m-2-2h4"/>',
+    sliders:'<path d="M4 7h3m6 0h7M4 17h9m6 0h1"/><circle cx="10" cy="7" r="3"/><circle cx="16" cy="17" r="3"/>'
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg>`;
 }
+
+function worldArt(world){
+  if(world==='symmetry')return polygonArt([0,1,2,3,4,5],'home');
+  const order=[2,0,3,1];
+  return `<svg class="home-permutation-art" viewBox="0 0 192 96" aria-hidden="true">
+    <path d="M33 34C33 8 159 8 159 34m-6-6 6 6 6-6M159 69C159 94 33 94 33 69m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${order.map((value,index)=>{
+      const x=33+42*index;
+      return `<image href="${sphereMaterial[value]}" x="${x-17}" y="35" width="34" height="34"/>
+        <text x="${x}" y="57" text-anchor="middle" font-size="17" font-weight="800" fill="#172333">${value+1}</text>`;
+    }).join('')}
+  </svg>`;
+}
+
 function home(){
-  const cards=Object.entries(worlds).map(([w,info])=>{const a=worldLevels(w),done=a.filter(c=>data.levels[c.id]).length;return '<button class="world-card world-'+w+'" data-world="'+w+'"><div class="world-art">'+worldArt(w)+'</div><div class="world-copy"><div class="world-label">Mundo '+info.roman+' <span>'+a.length+' níveis</span></div><strong>'+info.name+'</strong><span>'+info.desc+'</span><div class="world-footer"><span class="progress" role="progressbar" aria-label="Níveis concluídos" aria-valuemin="0" aria-valuemax="'+a.length+'" aria-valuenow="'+done+'"><i style="width:'+(100*done/a.length)+'%"></i></span><span class="caption">'+done+'/'+a.length+'</span><span class="go-arrow" aria-hidden="true">→</span></div></div></button>'}).join('');
-  const today=daily(localDate(),'medium'),has=!!data.daily[localDate()+':medium'];
-  return '<section class="intro"><div><div class="intro-label"><span class="dot"></span> Jogo de lógica</div><h1>Pequenos movimentos.<br>Grandes padrões<span class="brand-dot">.</span></h1><p>Encontre a configuração certa usando o menor número de movimentos.</p></div><div class="intro-count"><strong>'+Object.keys(data.levels).length+'<small>/55</small></strong><span>níveis concluídos</span></div></section><section><div class="section-heading home-heading"><h2>Campanha</h2></div><div class="grid cards">'+cards+'</div></section><section class="other-modes"><button class="mode-tile" data-nav="daily"><span class="mode-icon calendar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 4v4m-2-2h4"/></svg></span><span><strong>Desafio diário</strong><small>'+worlds[today.world].name+' · '+(has?'Jogado hoje':streak()+' dias de sequência')+'</small></span><span class="go-arrow">→</span></button><button class="mode-tile" data-nav="free"><span class="mode-icon free-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></span><span><strong>Modo livre</strong><small>Crie seu próprio desafio</small></span><span class="go-arrow">→</span></button></section>'
+  const cards=Object.entries(worlds).map(([world,info])=>{
+    const challenges=worldLevels(world);
+    const done=challenges.filter(challenge=>data.levels[challenge.id]).length;
+    const total=challenges.length;
+    return `<button class="world-card home-world home-world-${world}" data-world="${world}" aria-labelledby="home-title-${world}" aria-describedby="home-desc-${world} home-progress-${world}">
+      <span class="home-world-art" aria-hidden="true">${worldArt(world)}</span>
+      <span class="home-world-info">
+        <strong id="home-title-${world}">${info.name}</strong>
+        <span class="home-world-description" id="home-desc-${world}">${info.desc}</span>
+        <span class="home-world-progress">
+          <span class="home-progress-track" aria-hidden="true"><i style="width:${100*done/total}%"></i></span>
+          <span class="home-level-count" id="home-progress-${world}" aria-label="${done} de ${total} níveis concluídos">${done}/${total}</span>
+        </span>
+      </span>
+      <span class="home-arrow">${homeIcon('arrow')}</span>
+    </button>`;
+  }).join('');
+  const completed=levels.filter(challenge=>data.levels[challenge.id]).length;
+  const today=localDate();
+  const dailyWorld=worlds[daily(today,'medium').world].name;
+  const playedToday=Object.keys(difficultyLabels).some(difficulty=>data.daily[today+':'+difficulty]);
+  const currentStreak=streak();
+  const dailyStatus=playedToday?'Concluído hoje':currentStreak===1?'1 dia de sequência':currentStreak>1?currentStreak+' dias de sequência':'Novo desafio';
+
+  return `<div class="home">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div>
+        <h1 id="home-title">Escolha seu desafio</h1>
+        <p>Transforme as peças até formar o padrão indicado.</p>
+      </div>
+      <button class="home-records" data-nav="stats" aria-label="Ver recordes: ${completed} de ${levels.length} níveis concluídos">
+        <span class="home-records-count"><strong>${completed}</strong><span> / ${levels.length}</span></span>
+        <span class="home-records-label">níveis concluídos</span>
+        <span class="home-arrow">${homeIcon('arrow')}</span>
+      </button>
+    </section>
+    <section aria-labelledby="home-campaign">
+      <h2 id="home-campaign">Campanha</h2>
+      <div class="home-worlds">${cards}</div>
+    </section>
+    <div class="home-modes">
+      <button class="home-mode" data-nav="daily">
+        <span class="home-mode-icon">${homeIcon('calendar')}</span>
+        <span><strong>Desafio diário</strong><small>${dailyWorld} · ${dailyStatus}</small></span>
+        <span class="home-arrow">${homeIcon('arrow')}</span>
+      </button>
+      <button class="home-mode" data-nav="free">
+        <span class="home-mode-icon">${homeIcon('sliders')}</span>
+        <span><strong>Modo livre</strong><small>Crie seu próprio desafio</small></span>
+        <span class="home-arrow">${homeIcon('arrow')}</span>
+      </button>
+    </div>
+  </div>`;
 }
 function campaignPage(){
   const a=worldLevels(campaignWorld),info=worlds[campaignWorld],done=a.filter(c=>data.levels[c.id]).length;
@@ -992,26 +1301,25 @@ function rodTint(base,toward,amount){
   const source=base.slice(1).match(/../g).map(c=>parseInt(c,16));
   return '#'+source.map(c=>Math.round(c+(toward-c)*amount).toString(16).padStart(2,'0')).join('');
 }
-function board(state,world,tag,selectedAxis=null){
-  const n=state.length;let body='';
-  if(world==='symmetry'){
-    const cx=120,cy=108,r=72,pts=Array.from({length:n},(_,i)=>[cx+r*Math.sin(i*2*Math.PI/n),cy-r*Math.cos(i*2*Math.PI/n)]);
-    const id='symmetria-'+String(tag).replace(/[^a-z0-9_-]/gi,'-')+'-'+(++polygonSvgSerial);
-    // One sphere color per edge, clockwise from the top vertex, fixed across both boards and replay.
-    // The cylinders retain the glossy softbox glint, curved shadow and secondary reflection.
-    const rods=pts.map(([x,y],i)=>{
-      const [ex,ey]=pts[(i+1)%n],dx=ex-x,dy=ey-y,len=Math.hypot(dx,dy),mx=(x+ex)/2,my=(y+ey)/2;
-      let nx=-dy/len,ny=dx/len;if(nx*(-.6)+ny*(-.8)<0){nx=-nx;ny=-ny}
-      const gid=id+'-rod-'+i,w=5.4,base=palette[i];
-      const stops=[[0,rodTint(base,0,.15)],[12,rodTint(base,255,.24)],[23,rodTint(base,255,.78)],[32,rodTint(base,255,.30)],[47,base],[78,rodTint(base,0,.40)],[91,rodTint(base,0,.20)],[100,rodTint(base,0,.39)]];
-      return {
-        gradient:`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${mx+nx*w}" y1="${my+ny*w}" x2="${mx-nx*w}" y2="${my-ny*w}">${stops.map(([offset,color])=>`<stop offset="${offset}%" stop-color="${color}"/>`).join('')}</linearGradient>`,
-        drawing:`<line class="polygon-rod-shadow" x1="${x+.5}" y1="${y+1}" x2="${ex+.5}" y2="${ey+1}" stroke-width="11.4" stroke-linecap="round"/><line class="polygon-rod" data-edge-color="${base}" x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="url(#${gid})" stroke-width="10.8" stroke-linecap="round"/>`
-      };
-    });
-    // Pre-rendered glossy enamel with normal-based shading and studio reflections.
-    const spheres=state.map(v=>`<image id="${id}-sphere-${v}" width="34" height="34" href="${sphereMaterial[v]}"/>`);
-    body=`<svg class="polygon polygon-3d" viewBox="0 0 240 218" role="img" aria-label="${esc(state.map((v,i)=>'posição '+(i+1)+': peça '+(v+1)).join(', '))}">
+function polygonArt(state,tag,selectedAxis=null){
+  const n=state.length;
+  const cx=120,cy=108,r=72,pts=Array.from({length:n},(_,i)=>[cx+r*Math.sin(i*2*Math.PI/n),cy-r*Math.cos(i*2*Math.PI/n)]);
+  const id='symmetria-'+String(tag).replace(/[^a-z0-9_-]/gi,'-')+'-'+(++polygonSvgSerial);
+  // One sphere color per edge, clockwise from the top vertex, fixed across both boards and replay.
+  // The cylinders retain the glossy softbox glint, curved shadow and secondary reflection.
+  const rods=pts.map(([x,y],i)=>{
+    const [ex,ey]=pts[(i+1)%n],dx=ex-x,dy=ey-y,len=Math.hypot(dx,dy),mx=(x+ex)/2,my=(y+ey)/2;
+    let nx=-dy/len,ny=dx/len;if(nx*(-.6)+ny*(-.8)<0){nx=-nx;ny=-ny}
+    const gid=id+'-rod-'+i,w=5.4,base=palette[i];
+    const stops=[[0,rodTint(base,0,.15)],[12,rodTint(base,255,.24)],[23,rodTint(base,255,.78)],[32,rodTint(base,255,.30)],[47,base],[78,rodTint(base,0,.40)],[91,rodTint(base,0,.20)],[100,rodTint(base,0,.39)]];
+    return {
+      gradient:`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${mx+nx*w}" y1="${my+ny*w}" x2="${mx-nx*w}" y2="${my-ny*w}">${stops.map(([offset,color])=>`<stop offset="${offset}%" stop-color="${color}"/>`).join('')}</linearGradient>`,
+      drawing:`<line class="polygon-rod-shadow" x1="${x+.5}" y1="${y+1}" x2="${ex+.5}" y2="${ey+1}" stroke-width="11.4" stroke-linecap="round"/><line class="polygon-rod" data-edge-color="${base}" x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="url(#${gid})" stroke-width="10.8" stroke-linecap="round"/>`
+    };
+  });
+  // Pre-rendered glossy enamel with normal-based shading and studio reflections.
+  const spheres=state.map(v=>`<image id="${id}-sphere-${v}" width="34" height="34" href="${sphereMaterial[v]}"/>`);
+  return `<svg class="polygon polygon-3d" viewBox="0 0 240 218" role="img" aria-label="${esc(state.map((v,i)=>'posição '+(i+1)+': peça '+(v+1)).join(', '))}">
       <defs>${rods.map(o=>o.gradient).join('')}${spheres.join('')}</defs>
       <circle cx="120" cy="108" r="72" fill="none" stroke="currentColor" opacity=".13" stroke-dasharray="3 5"/>
       <g class="polygon-rods" aria-hidden="true">${rods.map(o=>o.drawing).join('')}</g>
@@ -1020,7 +1328,11 @@ function board(state,world,tag,selectedAxis=null){
       <g class="polygon-position-labels" aria-hidden="true">${pts.map(([x,y],i)=>`<text class="position-number" x="${cx+(x-cx)*1.32}" y="${cy+(y-cy)*1.32+4}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".71">${i+1}</text>`).join('')}</g>
       ${pts.map(([x,y],i)=>`<g class="board-piece" data-piece="${state[i]}"><circle class="polygon-sphere-shadow" cx="${x+.5}" cy="${y+1.1}" r="17"/><use class="polygon-sphere" href="#${id}-sphere-${state[i]}" x="${x-17}" y="${y-17}" width="34" height="34"/><text x="${x}" y="${y+5.4}" text-anchor="middle" font-size="17" font-weight="800" fill="#172333">${state[i]+1}</text></g>`).join('')}
       </svg>`;
-  }else{body='<div class="pieces" role="list" aria-label="Peças da esquerda para a direita">'+state.map((v,i)=>'<div class="piece-wrap"><div class="piece board-piece" data-piece="'+v+'" role="listitem" style="--piece:'+palette[v]+'" aria-label="Posição '+(i+1)+', peça '+(v+1)+'"><strong>'+ (v+1)+'</strong></div><small>'+ (i+1)+'</small></div>').join('')+'</div>'}
+}
+function board(state,world,tag,selectedAxis=null){
+  let body='';
+  if(world==='symmetry')body=polygonArt(state,tag,selectedAxis);
+  else{body='<div class="pieces" role="list" aria-label="Peças da esquerda para a direita">'+state.map((v,i)=>'<div class="piece-wrap"><div class="piece board-piece" data-piece="'+v+'" role="listitem" style="--piece:'+palette[v]+'" aria-label="Posição '+(i+1)+', peça '+(v+1)+'"><strong>'+ (v+1)+'</strong></div><small>'+ (i+1)+'</small></div>').join('')+'</div>'}
   return '<div class="board-card" data-board="'+tag+'"><div class="board-title"><span class="board-indicator"></span>'+(tag==='target'||tag==='replay-target'?'Alvo':tag==='replay'?'Demonstração':'Seu tabuleiro')+'</div>'+body+'</div>'
 }
 function axisArt(n,axis){
